@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поток — трекер задач с правилами</title>
+  <link rel="icon" href="info/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login hidden">
+    <div class="login-card">
+      <div class="logo" id="loginLogo"><img src="info/logo.png" alt="Логотип"></div>
+      <h1 id="appTitle">Поток</h1>
+      <p class="muted">Выберите сотрудника</p>
+      <div id="userList" class="user-list"></div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><div class="logo logo-sm" id="headerLogo"><img src="info/logo.png" alt="Логотип"></div><span id="headerTitle">Поток</span></div>
+      <div class="filters">
+        <select id="fSprint"></select>
+        <select id="fDept"></select>
+      </div>
+      <div class="actions">
+        <button id="btnNewTask" class="btn btn-primary">+ Новая задача</button>
+        <button id="btnTeam" class="btn btn-ghost">Команда</button>
+        <div class="user-chip" id="userChip"></div>
+        <button id="btnLogout" class="btn btn-ghost">Выйти</button>
+      </div>
+    </header>
+
+    <div id="notice" class="notice hidden"></div>
+    <div class="board-info muted" id="boardInfo"></div>
+    <main class="board" id="board"></main>
+
+    <details class="rules-log">
+      <summary>Журнал правил <span id="logCount"></span></summary>
+      <ol id="logList"></ol>
+    </details>
+    <footer class="hint muted">Данные хранятся в вашем браузере · <a href="#" id="btnSeed">сбросить демо-данные</a></footer>
+  </div>
+
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close>✕</button>
+      <form id="taskForm">
+        <input type="hidden" name="id">
+        <label>Название <span class="req">*</span><input name="title" required maxlength="120"></label>
+        <label>Описание <textarea name="desc" rows="2"></textarea></label>
+        <div class="grid2">
+          <label>Отдел <select name="dept"></select></label>
+          <label>Исполнитель <select name="assigneeId"></select></label>
+          <label>Срок <input type="date" name="due"></label>
+          <label>Приоритет <select name="priority">
+            <option value="low">Низкий</option><option value="mid">Средний</option><option value="high">Высокий</option>
+          </select></label>
+          <label>Спринт <select name="sprint"></select></label>
+          <label>Статус <select name="status"></select></label>
+        </div>
+        <label>Блокируется задачами <select name="blockedBy" multiple size="4"></select></label>
+        <p class="muted" id="blockedInfo"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnAutoAssign">Назначить автоматически</button>
+          <button type="button" class="btn btn-ghost" data-close>Отмена</button>
+          <button type="submit" class="btn btn-primary" id="taskSave">Сохранить</button>
+        </div>
+      </form>
+      <div class="comments">
+        <h3>Комментарии</h3>
+        <div id="commentList"></div>
+        <form id="commentForm" class="comment-form">
+          <input name="text" placeholder="Написать комментарий…" required maxlength="500">
+          <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="teamModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close>✕</button>
+      <h2>Команда</h2>
+      <table class="table" id="teamTable"></table>
+      <form id="userForm" class="user-form">
+        <input name="name" placeholder="Имя сотрудника" required maxlength="60">
+        <select name="role">
+          <option value="employee">Сотрудник</option>
+          <option value="manager">Руководитель</option>
+          <option value="admin">Администратор</option>
+        </select>
+        <select name="dept"></select>
+        <button class="btn btn-primary" type="submit">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
